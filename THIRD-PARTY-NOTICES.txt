@@ -1,6 +1,6 @@
-Corelight — THIRD-PARTY SOFTWARE NOTICES AND INFORMATION
+AxBoost — THIRD-PARTY SOFTWARE NOTICES AND INFORMATION
 
-Corelight is licensed under GPL-3.0 (see LICENSE). The release build (Corelight.exe)
+AxBoost is licensed under GPL-3.0 (see LICENSE). The release build (AxBoost.exe)
 bundles the third-party components listed below. Their original copyright notices
 and licenses are reproduced in this file.
 

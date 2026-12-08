@@ -1,4 +1,4 @@
-﻿[CmdletBinding()]
+[CmdletBinding()]
 param(
     [string] $IsccPath,
     [string] $RepositoryRoot
@@ -6,7 +6,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $repoRoot = if ($RepositoryRoot) { [IO.Path]::GetFullPath($RepositoryRoot) } else { Split-Path -Parent $PSScriptRoot }
-if (-not (Test-Path -LiteralPath (Join-Path $repoRoot 'Corelight.slnx'))) { throw 'Не найдена папка исходников Corelight.' }
+if (-not (Test-Path -LiteralPath (Join-Path $repoRoot 'AxBoost.slnx'))) { throw 'Не найдена папка исходников AxBoost.' }
 
 if (-not $IsccPath) {
     $compiler = Get-Command ISCC.exe -ErrorAction SilentlyContinue
@@ -21,13 +21,12 @@ if (-not $IsccPath -or -not (Test-Path -LiteralPath $IsccPath -PathType Leaf)) {
 
 Push-Location $repoRoot
 try {
-    [xml] $project = [IO.File]::ReadAllText((Join-Path $repoRoot 'src\Corelight.App\Corelight.App.csproj'))
+    [xml] $project = [IO.File]::ReadAllText((Join-Path $repoRoot 'src\AxBoost.App\AxBoost.App.csproj'))
     $version = @($project.Project.PropertyGroup.Version | Where-Object { $_ })[0]
-    if ($version -notmatch '^\d+\.\d+\.\d+(?:-[A-Za-z0-9.-]+)?$') { throw 'Неподдерживаемая версия проекта.' }
-    # Inno Setup ограничивает текстовую версию продукта 50 символами.
+    if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Версия проекта должна иметь формат X.Y.Z.' }
     $gitDirectory = Join-Path $repoRoot '.git'
     if (-not (Test-Path -LiteralPath $gitDirectory) -or -not (Get-Command git -ErrorAction SilentlyContinue)) {
-        throw 'Для сборки пакетов нужен Git и рабочая копия репозитория Corelight. Из ZIP можно выполнить обычную сборку приложения.'
+        throw 'Для сборки пакетов нужен Git и рабочая копия репозитория AxBoost. Из ZIP можно выполнить обычную сборку приложения.'
     }
     $revision = & git rev-parse --short=16 HEAD
     if ($LASTEXITCODE -ne 0 -or $revision -notmatch '^[0-9a-f]+$') { throw 'Не удалось прочитать ревизию Git.' }
@@ -37,20 +36,21 @@ try {
     if ($changes) {
         $revision += '-dirty'
         $suffix = '-local'
-        Write-Warning 'Есть незакоммиченные изменения: пакеты отмечены local, версия в журнале — dirty.'
+        Write-Warning 'Есть незакоммиченные изменения: пакеты сохраняются в каталоге local, ревизия отмечена dirty.'
     }
-    if ("$version+$revision".Length -gt 50) { throw 'Версия сборки слишком длинная для метаданных установщика.' }
     $packageRoot = Join-Path $repoRoot "publish\packages\$version$suffix"
     $appDir = Join-Path $packageRoot 'app'
     New-Item -ItemType Directory -Path $appDir -Force | Out-Null
-    & dotnet publish src/Corelight.App -c Release -o $appDir -warnaserror "-p:SourceRevisionId=$revision"
-    if ($LASTEXITCODE -ne 0) { throw 'Публикация Corelight не выполнена.' }
-    $exe = Join-Path $appDir 'Corelight.exe'
+    & dotnet publish src/AxBoost.App -c Release -o $appDir -warnaserror "-p:SourceRevisionId=$revision"
+    if ($LASTEXITCODE -ne 0) { throw 'Публикация AxBoost не выполнена.' }
+    $exe = Join-Path $appDir 'AxBoost.exe'
     $appVersionInfo = (Get-Item -LiteralPath $exe).VersionInfo
-    if ($appVersionInfo.ProductVersion -ne "$version+$revision") { throw 'Версия exe не соответствует сборке.' }
-    $stem = "Corelight-$version$suffix"
+    if ($appVersionInfo.ProductVersion -ne $version -or $appVersionInfo.FileVersion -ne "$version.0") {
+        throw 'Версия exe не соответствует сборке.'
+    }
+    $stem = "AxBoost-$version"
     $readme = @"
-Corelight $version$suffix — Windows 11 x64
+AxBoost $version — Windows 11 x64
 
 Установщик: запустите $stem-Setup-win-x64.exe и следуйте подсказкам.
 Переносной вариант: запустите $stem-Portable-win-x64.exe.
@@ -58,21 +58,21 @@ Corelight $version$suffix — Windows 11 x64
 
 Сканирование не применяет изменения. Перед применением прочитайте предупреждения.
 Удаление программы не отменяет настройки Windows. История и резервные копии
-остаются в %ProgramData%\Corelight; для отката установите программу снова.
+остаются в %ProgramData%\AxBoost; для отката установите программу снова.
 
-Инструкция и исходники: https://github.com/Shtarkerr/Corelight
-Журналы: %ProgramData%\Corelight\logs
-Версия для журнала: $version+$revision
+Инструкция и исходники: https://github.com/Axawys/AxBoost
+Журналы: %ProgramData%\AxBoost\logs
+Ревизия исходников: $revision
 "@
     [IO.File]::WriteAllText((Join-Path $appDir 'README.txt'), $readme, [Text.UTF8Encoding]::new($false))
     $installerArgs = @(
-        "/DAppVersion=$version$suffix"
+        "/DAppVersion=$version"
         "/DBinaryVersion=$($appVersionInfo.FileVersion)"
         "/DProductTextVersion=$($appVersionInfo.ProductVersion)"
         "/DSourceDir=$appDir"
         "/DPackageDir=$packageRoot"
         "/DPackageName=$stem-Setup-win-x64"
-        (Join-Path $repoRoot 'installer\Corelight.iss')
+        (Join-Path $repoRoot 'installer\AxBoost.iss')
     )
     & $IsccPath @installerArgs
     if ($LASTEXITCODE -ne 0) { throw 'Сборка установщика не выполнена.' }
@@ -80,7 +80,7 @@ Corelight $version$suffix — Windows 11 x64
     $setupVersionInfo = (Get-Item -LiteralPath $setup).VersionInfo
     if ($setupVersionInfo.ProductName.TrimEnd() -ne $appVersionInfo.ProductName -or
         $setupVersionInfo.ProductVersion.TrimEnd() -ne $appVersionInfo.ProductVersion) {
-        throw 'Метаданные установщика не соответствуют сборке Corelight.'
+        throw 'Метаданные установщика не соответствуют сборке AxBoost.'
     }
     $portable = Join-Path $packageRoot "$stem-Portable-win-x64.exe"
     Copy-Item -LiteralPath $exe -Destination $portable -Force

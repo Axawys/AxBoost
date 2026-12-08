@@ -1,0 +1,260 @@
+{
+  // Предустановленные приложения. «Применено» = приложение удалено.
+  // Магазин, App Installer (winget), Edge/WebView2, системные библиотеки и Xbox Identity Provider
+  // удалять запрещено валидатором.
+  "category": "Apps",
+  "tweaks": [
+    {
+      "id": "apps.onedrive",
+      "title": "Microsoft OneDrive",
+      "description": "Синхронизирует файлы с облаком, включая рабочий стол, документы и фото. Удаляйте, если не используете синхронизацию.",
+      "warning": "Синхронизация остановится. Скачайте нужные файлы на ПК и отключите резервное копирование папок, если оно включено. После возврата может понадобиться вход.",
+      "availabilityNote": "Возврат — из сохранённого установщика Microsoft. Может понадобиться интернет; доступ к облаку не гарантирован.",
+      "restoreHelpUrl": "https://support.microsoft.com/en-gb/onedrive/reinstall-onedrive",
+      "restoreHelpText": "Если сохранённый установщик недоступен, скачайте клиент синхронизации с сайта Microsoft, установите и повторите откат. Версия OneDrive из Store его не заменяет.",
+      "recommended": true,
+      "preselected": false,
+      "risk": "Caution",
+      "requiresReboot": true,
+      "actions": [ { "type": "oneDrive" } ]
+    },
+    {
+      "id": "apps.clipchamp",
+      "title": "Clipchamp",
+      "description": "Облачный видеоредактор Microsoft. Если не используете, можно освободить место и убрать его фоновые обновления.",
+      "recommended": true,
+      "actions": [ { "type": "appx", "package": "Clipchamp.Clipchamp", "storeId": "9P1J8S7CCWWT" } ]
+    },
+    {
+      "id": "apps.bing-news",
+      "title": "Microsoft News",
+      "description": "Лента новостей от MSN. Периодически обновляет контент в фоне.",
+      "availabilityNote": "В России возврат может быть недоступен. VPN не гарантирует установку: важен регион Windows и Store.",
+      "risk": "Caution",
+      "warning": "Удаляйте, только если приложение вам не понадобится.",
+      "recommended": true,
+      "preselected": true,
+      "actions": [ { "type": "appx", "package": "Microsoft.BingNews", "storeId": "9WZDNCRFHVFW" } ]
+    },
+    {
+      "id": "apps.bing-weather",
+      "title": "MSN Погода",
+      "description": "Приложение прогноза погоды.",
+      "recommended": true,
+      "actions": [ { "type": "appx", "package": "Microsoft.BingWeather", "storeId": "9WZDNCRFJ3Q2" } ]
+    },
+    {
+      "id": "apps.get-help",
+      "title": "Получить помощь",
+      "description": "Поддержка Microsoft и диагностика неполадок Windows.",
+      "risk": "Caution",
+      "warning": "Удаление может отключить диагностику сети, обновлений и других неполадок через Get Help. Оставьте, если используете её.",
+      "recommended": true,
+      "actions": [ { "type": "appx", "package": "Microsoft.GetHelp", "storeId": "9PKDZBMV1H3T" } ]
+    },
+    {
+      "id": "apps.tips",
+      "title": "Советы",
+      "description": "Подсказки о возможностях Windows для новых пользователей.",
+      "risk": "Caution",
+      "warning": "Автовозврата нет. Удаляйте, если приложение больше не понадобится.",
+      "recommended": true,
+      "actions": [ { "type": "appx", "package": "Microsoft.Getstarted" } ]
+    },
+    {
+      "id": "apps.solitaire",
+      "title": "Microsoft Solitaire Collection",
+      "description": "Сборник карточных игр с рекламой и онлайн-функциями.",
+      "availabilityNote": "Если автовозврат не сработал, установите через «Открыть в Store» и повторите откат. Приложение может быть доступно в Store.",
+      "risk": "Caution",
+      "warning": "Удаляйте, только если приложение вам не понадобится.",
+      "recommended": true,
+      "actions": [ { "type": "appx", "package": "Microsoft.MicrosoftSolitaireCollection", "storeId": "9WZDNCRFHWD2" } ]
+    },
+    {
+      "id": "apps.todo",
+      "title": "Microsoft To Do",
+      "description": "Списки задач с синхронизацией через учётную запись Microsoft. Удаляйте, если не пользуетесь.",
+      "recommended": true,
+      "actions": [ { "type": "appx", "package": "Microsoft.Todos", "storeId": "9NBLGGH5R558" } ]
+    },
+    {
+      "id": "apps.feedback-hub",
+      "title": "Центр отзывов",
+      "description": "Отзывы и отчёты об ошибках для Microsoft. В основном нужен участникам Windows Insider.",
+      "recommended": true,
+      "actions": [ { "type": "appx", "package": "Microsoft.WindowsFeedbackHub", "storeId": "9NBLGGH4R32N" } ]
+    },
+    {
+      "id": "apps.maps",
+      "title": "Карты Windows",
+      "description": "Офлайн-карты Microsoft. Больше не развиваются; альтернатива — карты в браузере.",
+      "recommended": true,
+      "actions": [ { "type": "appx", "package": "Microsoft.WindowsMaps", "storeId": "9WZDNCRDTBVB" } ]
+    },
+    {
+      "id": "apps.office-hub",
+      "title": "Microsoft 365 (Office)",
+      "description": "Доступ к облачному Office и подписке Microsoft 365. Установленные Word и Excel не затрагиваются.",
+      "availabilityNote": "В России возврат может быть недоступен. VPN не гарантирует установку: важен регион Windows и Store.",
+      "risk": "Caution",
+      "warning": "Удаляйте, только если приложение вам не понадобится.",
+      "recommended": true,
+      "preselected": true,
+      "actions": [ { "type": "appx", "package": "Microsoft.MicrosoftOfficeHub", "storeId": "9WZDNCRD29V9" } ]
+    },
+    {
+      "id": "apps.outlook-new",
+      "title": "Outlook (новый)",
+      "description": "Новый Outlook. Можно удалить, если используете другой почтовый клиент или браузер.",
+      "recommended": true,
+      "preselected": true,
+      "risk": "Caution",
+      "warning": "Новый Outlook будет удалён. Если используете его почту или календарь, снимите галочку.",
+      "actions": [ { "type": "appx", "package": "Microsoft.OutlookForWindows", "storeId": "9NRX63209R7B" } ]
+    },
+    {
+      "id": "apps.teams-personal",
+      "title": "Microsoft Teams",
+      "description": "Общение, работа и учёба в Teams. Может запускаться с Windows и работать в фоне.",
+      "recommended": true,
+      "preselected": true,
+      "risk": "Caution",
+      "warning": "Teams будет удалён. Если нужен для общения, работы или учёбы, снимите галочку.",
+      "restoreHelpUrl": "https://www.microsoft.com/microsoft-teams/download-app",
+      "restoreHelpText": "Установите Teams с сайта Microsoft и нажмите «Проверить возврат» в AxBoost. Запись исчезнет после подтверждения исходных пакетов.",
+      "impact": "Medium",
+      "actions": [
+        { "type": "appx", "package": "MSTeams" },
+        { "type": "appx", "package": "MicrosoftTeams", "optional": true }
+      ]
+    },
+    {
+      "id": "apps.power-automate",
+      "title": "Power Automate",
+      "description": "Автоматизирует действия: заполнение форм, работу с Excel и файлами. Можно удалить, если не используете такие сценарии.",
+      "recommended": true,
+      "actions": [ { "type": "appx", "package": "Microsoft.PowerAutomateDesktop", "storeId": "9NFTCH6J7FHV" } ]
+    },
+    {
+      "id": "apps.family",
+      "title": "Microsoft Family Safety",
+      "description": "Родительский контроль для детских учётных записей. Если дети не пользуются этим ПК, приложение не нужно.",
+      "recommended": true,
+      "actions": [ { "type": "appx", "package": "MicrosoftCorporationII.MicrosoftFamily", "storeId": "9PDJDJS743XF" } ]
+    },
+    {
+      "id": "apps.quick-assist",
+      "title": "Быстрая помощь",
+      "description": "Удалённая помощь с доступом к ПК. Её также используют мошенники. Удаляйте, если не пользуетесь.",
+      "recommended": true,
+      "actions": [ { "type": "appx", "package": "MicrosoftCorporationII.QuickAssist", "storeId": "9P7BP5VNWKX5" } ]
+    },
+    {
+      "id": "apps.copilot",
+      "title": "Copilot",
+      "description": "Пакетная версия ИИ-ассистента Microsoft. Возврат через Microsoft Store.",
+      "recommended": true,
+      "actions": [ { "type": "appx", "package": "Microsoft.Copilot", "storeId": "9NHT9RB2F4HD" } ]
+    },
+    {
+      "id": "apps.copilot-desktop",
+      "title": "Copilot (настольная версия)",
+      "description": "ИИ-ассистент Microsoft, установленный как обычная программа Windows.",
+      "warning": "Возврат только вручную. Удаляйте, если Copilot вам больше не нужен.",
+      "restoreHelpUrl": "https://support.microsoft.com/en-us/microsoft-365-copilot/what-is-microsoft-copilot-app",
+      "restoreHelpText": "Откройте инструкцию Microsoft и установите Copilot. Если вернётся настольная версия, повторите «Проверить возврат». Доступность прежнего варианта установки зависит от Microsoft.",
+      "risk": "Caution",
+      "recommended": true,
+      "preselected": true,
+      "actions": [ { "type": "copilotDesktop" } ]
+    },
+    {
+      "id": "apps.dev-home",
+      "title": "Dev Home",
+      "description": "Панель для разработчиков. Поддержка Microsoft прекращена.",
+      "risk": "Caution",
+      "warning": "Автовозврата нет. Для ручной установки доступны архивные выпуски.",
+      "restoreHelpUrl": "https://github.com/microsoft/devhome/releases",
+      "restoreHelpText": "Поддержка прекращена в мае 2025 года. Установите архивный выпуск из репозитория Microsoft и нажмите «Проверить возврат». Версия может отличаться; без подтверждения запись останется в истории.",
+      "recommended": true,
+      "actions": [ { "type": "appx", "package": "Microsoft.Windows.DevHome" } ]
+    },
+    {
+      "id": "apps.cortana",
+      "title": "Кортана",
+      "description": "Старый голосовой помощник, который Microsoft уже закрыла. Не работает, но может оставаться в системе.",
+      "risk": "Caution",
+      "warning": "Автовозврата нет. Удаляйте, если приложение больше не понадобится.",
+      "recommended": true,
+      "preselected": true,
+      "actions": [ { "type": "appx", "package": "Microsoft.549981C3F5F10" } ]
+    },
+    {
+      "id": "apps.skype",
+      "title": "Skype",
+      "description": "Мессенджер Microsoft, закрытый в 2025 году. Если остался в системе — можно удалять.",
+      "risk": "Caution",
+      "warning": "Автовозврата нет. Удаляйте, если приложение больше не понадобится.",
+      "recommended": true,
+      "actions": [ { "type": "appx", "package": "Microsoft.SkypeApp" } ]
+    },
+    {
+      "id": "apps.movies-tv",
+      "title": "Кино и ТВ",
+      "description": "Устаревший видеоплеер с магазином фильмов. Локальные видео открывает и «Медиаплеер».",
+      "recommended": true,
+      "preselected": false,
+      "actions": [ { "type": "appx", "package": "Microsoft.ZuneVideo", "storeId": "9WZDNCRFJ3P2" } ]
+    },
+    {
+      "id": "apps.mixed-reality",
+      "title": "Портал смешанной реальности",
+      "description": "Приложение для VR-шлемов Windows Mixed Reality. Поддержка прекращена.",
+      "risk": "Caution",
+      "warning": "Автовозврата нет. После удаления старые совместимые VR-шлемы лишатся этого приложения.",
+      "recommended": true,
+      "preselected": true,
+      "actions": [ { "type": "appx", "package": "Microsoft.MixedReality.Portal" } ]
+    },
+    {
+      "id": "apps.phone-link",
+      "title": "Связь с телефоном",
+      "description": "Звонки, SMS и уведомления смартфона на ПК; работает в фоне. Удаляйте, если не связываете устройства.",
+      "risk": "Caution",
+      "actions": [ { "type": "appx", "package": "Microsoft.YourPhone", "storeId": "9NMPJ99VJBWV" } ]
+    },
+    {
+      "id": "apps.media-player",
+      "restoreOnly": true,
+      "title": "Медиаплеер",
+      "description": "Музыка и видео в Windows 11. Удаляйте, если есть другой плеер, например VLC.",
+      "risk": "Caution",
+      "actions": [ { "type": "appx", "package": "Microsoft.ZuneMusic", "storeId": "9WZDNCRFJ3PT" } ]
+    },
+    {
+      "id": "apps.photos",
+      "restoreOnly": true,
+      "title": "Фотографии",
+      "description": "Стандартный просмотрщик изображений. Без него картинки придётся открывать другой программой.",
+      "risk": "Caution",
+      "actions": [ { "type": "appx", "package": "Microsoft.Windows.Photos", "storeId": "9WZDNCRFJBH4" } ]
+    },
+    {
+      "id": "apps.xbox",
+      "title": "Приложение Xbox",
+      "description": "Каталог Game Pass, установка и запуск игр из него, друзья Xbox.",
+      "warning": "Без Xbox недоступны установка и обновление игр Game Pass для ПК. Оставьте, если используете Game Pass.",
+      "risk": "Advanced",
+      "actions": [ { "type": "appx", "package": "Microsoft.GamingApp", "storeId": "9MV0B5HZVK9Z" } ]
+    },
+    {
+      "id": "apps.xbox-game-bar",
+      "title": "Xbox Game Bar",
+      "description": "Оверлей по Win+G: запись экрана, счётчик FPS, чат Xbox.",
+      "warning": "Пропадут Win+G, запись Win+Alt+R и счётчики производительности. В некоторых играх Store затронутся приглашения и достижения.",
+      "risk": "Advanced",
+      "actions": [ { "type": "appx", "package": "Microsoft.XboxGamingOverlay", "storeId": "9NZKPSTSNW4P" } ]
+    }
+  ]
+}

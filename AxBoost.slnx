@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AxBoost.App/AxBoost.App.csproj" />
+    <Project Path="src/AxBoost.Core/AxBoost.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AxBoost.Tests/AxBoost.Tests.csproj" />
+  </Folder>
+</Solution>

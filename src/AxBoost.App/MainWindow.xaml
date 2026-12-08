@@ -1,0 +1,105 @@
+<ui:FluentWindow
+    x:Class="AxBoost.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:vm="clr-namespace:AxBoost.App.ViewModels"
+    xmlns:views="clr-namespace:AxBoost.App.Views"
+    Title="AxBoost" Width="1080" Height="750" MinWidth="860" MinHeight="570"
+    WindowStartupLocation="CenterScreen" ExtendsContentIntoTitleBar="True"
+    WindowBackdropType="Mica" WindowCornerPreference="Round">
+
+    <ui:FluentWindow.Resources>
+        <DataTemplate DataType="{x:Type vm:HomeViewModel}"><views:HomeView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:CleanupViewModel}"><views:CleanupView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:BoostViewModel}"><views:BoostView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:HistoryViewModel}"><views:HistoryView /></DataTemplate>
+    </ui:FluentWindow.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="58" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <ui:TitleBar>
+            <ui:TitleBar.Header>
+                <TextBlock Text="AxBoost" Margin="24,0,0,0" VerticalAlignment="Center"
+                           FontSize="21" FontWeight="SemiBold" />
+            </ui:TitleBar.Header>
+        </ui:TitleBar>
+
+        <Grid Grid.Row="1">
+            <Grid.Style>
+                <Style TargetType="Grid">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding State.IsBusy}" Value="True">
+                            <Setter Property="IsEnabled" Value="False" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Grid.Style>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="168" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Border BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="0,0,1,0">
+                <ListBox Margin="12,14,12,16" ItemsSource="{Binding Items}" SelectedItem="{Binding SelectedItem}"
+                         Style="{StaticResource Sidebar}" ItemContainerStyle="{StaticResource SidebarItem}"
+                         AutomationProperties.Name="Разделы AxBoost">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate DataType="{x:Type vm:NavItem}">
+                            <StackPanel Orientation="Horizontal">
+                                <ui:SymbolIcon Symbol="{Binding Icon}" FontSize="18" Margin="0,0,10,0" />
+                                <TextBlock Text="{Binding Title}" FontSize="14" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Border>
+
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Border Margin="28,8,28,0" Background="{DynamicResource SystemFillColorAttentionBackgroundBrush}">
+                    <Border.Style>
+                        <Style TargetType="Border" BasedOn="{StaticResource Card}">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding IsChangePage}" Value="True" />
+                                        <Condition Binding="{Binding State.RebootRequired}" Value="True" />
+                                    </MultiDataTrigger.Conditions>
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </MultiDataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <WrapPanel>
+                        <TextBlock Text="Нужна перезагрузка" Style="{StaticResource ItemTitle}" Margin="0,0,14,0" VerticalAlignment="Center" />
+                        <ui:Button Content="Перезагрузить" Appearance="Primary" Command="{Binding RebootCommand}" Margin="0,0,8,0" />
+                        <ui:Button Content="Позже" Command="{Binding DismissRebootCommand}" />
+                    </WrapPanel>
+                </Border>
+                <ContentControl Grid.Row="1" Content="{Binding CurrentPage}" Focusable="False"
+                                HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+            </Grid>
+        </Grid>
+
+        <Grid Grid.Row="1" Background="{DynamicResource SmokeFillColorDefaultBrush}"
+              Visibility="{Binding State.IsBusy, Converter={StaticResource BoolToVisibility}}">
+            <Border Style="{StaticResource Card}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                    Padding="32,24" MaxWidth="520" Background="{DynamicResource SolidBackgroundFillColorBaseBrush}">
+                <StackPanel>
+                    <ui:ProgressRing IsIndeterminate="True" HorizontalAlignment="Center" />
+                    <TextBlock Margin="0,16,0,0" Style="{StaticResource SecondaryText}" TextAlignment="Center" Text="{Binding State.BusyText}" />
+                    <ui:Button Margin="0,16,0,0" Content="Остановить" HorizontalAlignment="Center"
+                               Command="{Binding State.BusyCancelCommand}" Visibility="{Binding State.CanCancelBusy, Converter={StaticResource BoolToVisibility}}" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</ui:FluentWindow>
