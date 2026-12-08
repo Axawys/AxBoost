@@ -26,6 +26,8 @@ public class ScanningTests
         page.UpdateRecommendations(92, 85, 90);
         var shown = page.Recommendations.Where(item => item.Text is not null).ToArray();
         Assert.Equal(3, shown.Length);
+        Assert.Equal(2, shown[0].Text!.Split('\n').Length);
+        Assert.Equal(2, shown[1].Text!.Split('\n').Length);
         Assert.Contains("92%", shown[2].Text);
         page.OpenRecommendationCommand.Execute(shown[0]);
         Assert.Equal(typeof(CleanupViewModel), destination);

@@ -7,8 +7,8 @@
             <ItemsControl ItemsSource="{Binding Recommendations}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <TextBlock FontFamily="Segoe Print, Segoe UI" FontSize="19" FontWeight="SemiBold"
-                                   TextWrapping="Wrap" Margin="0,0,0,8">
+                        <TextBlock FontFamily="Segoe Print, Segoe UI" FontSize="26" FontWeight="SemiBold"
+                                   TextAlignment="Center" TextWrapping="Wrap" Margin="0,0,0,12">
                             <TextBlock.Style>
                                 <Style TargetType="TextBlock">
                                     <Style.Triggers>

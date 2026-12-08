@@ -84,8 +84,8 @@ public sealed partial class HomeViewModel(NavigationService navigation) : Observ
         else if (cpu is null or < 80 || _highCpuSamples < requiredCpuSamples)
             _highCpuSamples = 0;
 
-        _diskRecommendation.Text = disk >= 90 ? "Диск почти заполнен. Освободите место!" : null;
-        _memoryRecommendation.Text = memory >= 85 ? "ОЗУ сильно загружена. Ускорьте систему!" : null;
+        _diskRecommendation.Text = disk >= 90 ? "Диск почти заполнен.\nОсвободите место!" : null;
+        _memoryRecommendation.Text = memory >= 85 ? "ОЗУ сильно загружена.\nУскорьте систему!" : null;
         _cpuRecommendation.Text = _highCpuSamples == requiredCpuSamples ? $"Ускорьте ПК — ЦП загружен на {cpu:0}%!" : null;
     }
 
