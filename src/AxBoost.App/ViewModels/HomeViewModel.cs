@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Runtime.InteropServices;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -49,13 +50,13 @@ public sealed partial class HomeViewModel(NavigationService navigation) : Observ
             ct.ThrowIfCancellationRequested();
             if (sample.Memory is { } memory)
             {
-                MemoryText = $"{CleanupSize.Format(memory.Total - memory.Free)} занято · {CleanupSize.Format(memory.Free)} доступно";
-                MemoryPercent = StorageUsage.PercentOf(memory.Total - memory.Free, memory.Total);
+                MemoryText = FormatUsage(memory);
+                MemoryPercent = memory.Percent;
             }
 
             if (sample.Disk is { } disk)
             {
-                DiskText = disk.Summary;
+                DiskText = FormatUsage(disk);
                 DiskPercent = disk.Percent;
             }
 
@@ -74,6 +75,13 @@ public sealed partial class HomeViewModel(NavigationService navigation) : Observ
             previous = sample.Cpu;
             UpdateRecommendations(cpuPercent, sample.Memory?.Percent, sample.Disk?.Percent);
         } while (await timer.WaitForNextTickAsync(ct));
+    }
+
+    internal static string FormatUsage(StorageUsage usage)
+    {
+        const double bytesPerGigabyte = 1024 * 1024 * 1024;
+        return string.Create(CultureInfo.GetCultureInfo("ru-RU"),
+            $"{usage.Used / bytesPerGigabyte:0.#}/{usage.Free / bytesPerGigabyte:0.#} ГБ");
     }
 
     internal void UpdateRecommendations(double? cpu, double? memory, double? disk)

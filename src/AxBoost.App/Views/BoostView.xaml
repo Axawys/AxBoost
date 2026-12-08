@@ -6,16 +6,18 @@
     <UserControl.Resources>
         <DataTemplate x:Key="BoostRow" DataType="{x:Type vm:BoostItemViewModel}">
             <Border Style="{StaticResource RiskRow}" ToolTip="{Binding Help}">
-                <StackPanel Orientation="Horizontal">
-                    <CheckBox IsChecked="{Binding IsSelected}" AutomationProperties.Name="{Binding Title}" VerticalAlignment="Center" />
-                    <TextBlock Text="{Binding Title}" Style="{StaticResource ItemTitle}" MaxWidth="320" VerticalAlignment="Center" Margin="2,0,10,0" />
-                    <ui:Button Content="{Binding ActionText}" Command="{Binding ApplyCommand}" Padding="8,4" />
-                </StackPanel>
+                <DockPanel>
+                    <CheckBox DockPanel.Dock="Left" IsChecked="{Binding IsSelected}" AutomationProperties.Name="{Binding Title}"
+                              VerticalAlignment="Center" Margin="0,0,4,0" />
+                    <ui:Button DockPanel.Dock="Right" Content="{Binding ActionText}" Command="{Binding ApplyCommand}" Padding="8,4"
+                               VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding Title}" Style="{StaticResource ItemTitle}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                </DockPanel>
             </Border>
         </DataTemplate>
     </UserControl.Resources>
 
-    <Grid Margin="28,16,24,16" MaxWidth="860">
+    <Grid Margin="28,16,24,16">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
@@ -46,7 +48,7 @@
                     <StackPanel>
                         <TextBlock Text="Нет приложений для удаления" Style="{StaticResource SecondaryText}"
                                    Visibility="{Binding HasNoApps, Converter={StaticResource BoolToVisibility}}" />
-                        <ItemsControl ItemsSource="{Binding Apps}" ItemTemplate="{StaticResource BoostRow}" />
+                        <ItemsControl ItemsSource="{Binding Apps}" ItemTemplate="{StaticResource BoostRow}" ItemsPanel="{StaticResource CardColumns}" />
                     </StackPanel>
                 </Expander>
 
@@ -59,7 +61,7 @@
                                 <DataTemplate DataType="{x:Type vm:BoostGroup}">
                                     <StackPanel Margin="0,0,0,8">
                                         <TextBlock Text="{Binding Title}" Style="{StaticResource SecondaryText}" Margin="0,3,0,6" />
-                                        <ItemsControl ItemsSource="{Binding Items}" ItemTemplate="{StaticResource BoostRow}" />
+                                        <ItemsControl ItemsSource="{Binding Items}" ItemTemplate="{StaticResource BoostRow}" ItemsPanel="{StaticResource CardColumns}" />
                                     </StackPanel>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
@@ -72,15 +74,16 @@
                         <TextBlock Text="{Binding StartupWarning, TargetNullValue=''}" Style="{StaticResource StatusText}" />
                         <TextBlock Text="Автозагрузка пуста" Style="{StaticResource SecondaryText}"
                                    Visibility="{Binding HasNoStartup, Converter={StaticResource BoolToVisibility}}" />
-                        <ItemsControl ItemsSource="{Binding StartupItems}">
+                        <ItemsControl ItemsSource="{Binding StartupItems}" ItemsPanel="{StaticResource CardColumns}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate DataType="{x:Type vm:StartupItemViewModel}">
                                     <Border Style="{StaticResource CompactRow}" ToolTip="{Binding Item.Location}">
-                                        <StackPanel Orientation="Horizontal">
-                                            <TextBlock Text="{Binding Title}" Style="{StaticResource ItemTitle}" MaxWidth="320"
-                                                       VerticalAlignment="Center" Margin="2,0,10,0" />
-                                            <ui:Button Content="Выключить" Command="{Binding DisableCommand}" Padding="8,4" />
-                                        </StackPanel>
+                                        <DockPanel>
+                                            <ui:Button DockPanel.Dock="Right" Content="Выключить" Command="{Binding DisableCommand}"
+                                                       Padding="8,4" VerticalAlignment="Center" />
+                                            <TextBlock Text="{Binding Title}" Style="{StaticResource ItemTitle}"
+                                                       VerticalAlignment="Center" Margin="0,0,8,0" />
+                                        </DockPanel>
                                     </Border>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>

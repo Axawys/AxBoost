@@ -7,7 +7,7 @@
             <ItemsControl ItemsSource="{Binding Recommendations}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <TextBlock FontFamily="Segoe Print, Segoe UI" FontSize="26" FontWeight="SemiBold"
+                        <TextBlock FontFamily="Impact, Segoe UI" FontSize="26"
                                    TextAlignment="Center" TextWrapping="Wrap" Margin="0,0,0,12">
                             <TextBlock.Style>
                                 <Style TargetType="TextBlock">
@@ -18,7 +18,7 @@
                                     </Style.Triggers>
                                 </Style>
                             </TextBlock.Style>
-                            <Hyperlink Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" TextDecorations="Underline"
+                            <Hyperlink Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" TextDecorations="None"
                                        Command="{Binding DataContext.OpenRecommendationCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                        CommandParameter="{Binding}"><Run Text="{Binding Text, Mode=OneWay}" /></Hyperlink>
                         </TextBlock>
@@ -45,14 +45,14 @@
                     <StackPanel>
                         <TextBlock Style="{StaticResource ItemTitle}" Text="Оперативная память" />
                         <ProgressBar Style="{StaticResource UsageBar}" Margin="0,12,0,8" Value="{Binding MemoryPercent, Mode=OneWay}" />
-                        <TextBlock Style="{StaticResource SecondaryText}" Text="{Binding MemoryText}" />
+                        <TextBlock Style="{StaticResource SecondaryText}" Text="{Binding MemoryText}" ToolTip="Занято / доступно" />
                     </StackPanel>
                 </Border>
                 <Border Style="{StaticResource Card}" Margin="5,0,5,0">
                     <StackPanel>
                         <TextBlock Style="{StaticResource ItemTitle}" Text="Системный диск" />
                         <ProgressBar Style="{StaticResource UsageBar}" Margin="0,12,0,8" Value="{Binding DiskPercent, Mode=OneWay}" />
-                        <TextBlock Style="{StaticResource SecondaryText}" Text="{Binding DiskText}" />
+                        <TextBlock Style="{StaticResource SecondaryText}" Text="{Binding DiskText}" ToolTip="Занято / свободно" />
                     </StackPanel>
                 </Border>
                 <Border Style="{StaticResource Card}" Margin="10,0,0,0">

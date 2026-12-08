@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
              xmlns:vm="clr-namespace:AxBoost.App.ViewModels">
-    <Grid Margin="28,16,24,16" MaxWidth="860">
+    <Grid Margin="28,16,24,16">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
@@ -22,10 +22,10 @@
             <StackPanel Margin="0,0,10,0">
                 <TextBlock Text="Нет изменений для отмены" Style="{StaticResource SecondaryText}"
                            Visibility="{Binding HasNoItems, Converter={StaticResource BoolToVisibility}}" />
-                <ItemsControl ItemsSource="{Binding Items}">
+                <ItemsControl ItemsSource="{Binding Items}" ItemsPanel="{StaticResource CardColumns}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate DataType="{x:Type vm:HistoryItemViewModel}">
-                            <Border Style="{StaticResource Card}" HorizontalAlignment="Left" Width="360" Margin="0,0,0,8">
+                            <Border Style="{StaticResource Card}" Margin="4,0,4,8">
                                 <StackPanel>
                                     <TextBlock Text="{Binding Title}" Style="{StaticResource ItemTitle}" Margin="0,0,0,8" />
                                     <ui:Button Content="Откатить" Padding="8,4" IsEnabled="{Binding CanRevert}" HorizontalAlignment="Left"

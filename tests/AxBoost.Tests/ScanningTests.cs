@@ -1,6 +1,7 @@
 using AxBoost.App.Services;
 using AxBoost.App.ViewModels;
 using AxBoost.Core.Catalog;
+using AxBoost.Core.Cleanup;
 using AxBoost.Core.Scanning;
 using AxBoost.Core.Tweaks;
 using AxBoost.Core.SystemInfo;
@@ -12,6 +13,15 @@ namespace AxBoost.Tests;
 
 public class ScanningTests
 {
+    [Fact]
+    public void Home_formats_used_and_free_space_with_one_unit()
+    {
+        const long gigabyte = 1024L * 1024 * 1024;
+        var storage = new StorageUsage(16 * gigabyte, (long)(5.56 * gigabyte));
+
+        Assert.Equal("10,4/5,6 ГБ", HomeViewModel.FormatUsage(storage));
+    }
+
     [Fact]
     public void Home_offers_cleanup_and_acceleration_for_high_resource_usage()
     {
